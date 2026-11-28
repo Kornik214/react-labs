@@ -1,14 +1,15 @@
 import { stopListOptions } from '../data/menu.js'
+import { useStopList } from '../model/stopListContext.js'
 
 /**
  * Панель «Стоп-лист»: відмітка для кожного напою, молока й сиропу. Відмічене
  * закінчилося, і його не можна додати до нового замовлення.
  *
- * Лише показує стоп-лист і викликає обробник:
- *   stopped   назви зі стоп-листа, масив рядків: ['Какао', 'вівсяне'];
- *   onToggle  onToggle(name), коли відмітку поставили чи зняли.
+ * Показує стоп-лист і перемикає його значення через контекст.
  */
-export default function StopListPanel({ stopped, onToggle }) {
+export default function StopListPanel() {
+  const { stopped, toggle } = useStopList()
+
   return (
     <fieldset className="stop-list">
       <legend>Стоп-лист</legend>
@@ -20,7 +21,7 @@ export default function StopListPanel({ stopped, onToggle }) {
               <input
                 type="checkbox"
                 checked={stopped.includes(name)}
-                onChange={() => onToggle(name)}
+                onChange={() => toggle(name)}
               />
               {name}
             </label>
