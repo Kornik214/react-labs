@@ -4,5 +4,26 @@
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit"
   },
-  "eslint.workingDirectories": [{ "pattern": "./lab-*/" }]
+  "eslint.workingDirectories": [
+    {
+      "pattern": "./lab-*/"
+    }
+  ],
+  "sqltools.connections": [
+    {
+      "mysqlOptions": {
+        "authProtocol": "default",
+        "enableSsl": "Disabled"
+      },
+      "ssh": "Disabled",
+      "previewLimit": 50,
+      "server": "172.23.200.206",
+      "port": 3306,
+      "driver": "MySQL",
+      "name": "Lucky_Shrub_MySQL",
+      "database": "Lucky_Shrub",
+      "username": "student",
+      "password": "1234"
+    }
+  ]
 }
